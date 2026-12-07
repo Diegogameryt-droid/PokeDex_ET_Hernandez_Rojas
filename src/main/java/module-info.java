@@ -1,0 +1,10 @@
+module com.pokedex.pokedex_et {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+    requires org.controlsfx.controls;
+    requires net.synedra.validatorfx;
+
+    opens com.pokedex.pokedex_et to javafx.fxml;
+    exports com.pokedex.pokedex_et;
+}
