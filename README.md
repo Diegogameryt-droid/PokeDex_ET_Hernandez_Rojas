@@ -2,6 +2,7 @@
 
 ## Integrantes
 Raúl Rojas
+Diego Hernandez
 
 ## Descripción del caso
 Registrar Pokémon en PokeDex en una aplicacion de JavaFX
