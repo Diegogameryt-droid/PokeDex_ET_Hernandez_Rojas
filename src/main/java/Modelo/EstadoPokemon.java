@@ -43,4 +43,8 @@ public enum EstadoPokemon {
     public String toString() {
         return etiqueta;
     }
+
+    public boolean puedeTransicionarA(EstadoPokemon nuevoEstado) {
+        return false;
+    }
 }
