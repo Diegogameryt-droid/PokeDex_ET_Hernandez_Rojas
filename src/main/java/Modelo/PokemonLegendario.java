@@ -1,5 +1,5 @@
 package Modelo;
-//aqui casi la lío por que deberia haber puesto el extends Pokemon y no lo habia puesto
+//aqui casi la lío porque deberia haber puesto el extends Pokemon y no lo habia puesto
 //no se accede a PokemonLegendario porque aún no instanció ningún objeto de PokemonLegendario en otra parte del codigo
 public class PokemonLegendario extends Pokemon {
     private String categoriaMitologica;
