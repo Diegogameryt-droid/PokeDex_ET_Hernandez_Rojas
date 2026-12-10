@@ -58,7 +58,6 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
     }
 
-    // Guarda un Pokémon con ? y pone NULL en las columnas del subtipo que no aplica
     @Override
     public void guardar(Pokemon pokemon) {
         if (pokemon == null) {
@@ -66,9 +65,9 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
 
         String sql = "INSERT INTO pokemon (id_pokedex, numero_pokedex, nombre, tipo_primario, " +
-                "tipo_secundario, generacion, altura, peso, estado, tipo, " +
+                "tipo_secundario, generacion, altura, peso, estado, id_entrenador, tipo, " +
                 "etapa_evolutiva, metodo_evolucion, categoria_mitologica, santuario_aparicion) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, pokemon.getCodigoPokedex());
@@ -80,8 +79,9 @@ public class PokemonDaoJdbc implements PokemonDao {
             ps.setDouble(7, pokemon.getAltura());
             ps.setDouble(8, pokemon.getPeso());
             ps.setString(9, pokemon.getEstado().toString());
+            ps.setInt(10, resolverIdEntrenador(pokemon));
 
-            asignarParametrosSubtipo(ps, pokemon, 10);
+            asignarParametrosSubtipo(ps, pokemon, 11);
             ps.executeUpdate();
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
@@ -96,7 +96,6 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
     }
 
-    // Busca un Pokémon por su id de base de datos; retorna null si no existe
     @Override
     public Pokemon buscar(int id) {
         String sql = "SELECT id_pokemon AS id, id_pokedex, numero_pokedex, nombre, tipo_primario, " +
@@ -119,7 +118,6 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
     }
 
-    // Actualiza un Pokémon existente por su id de base de datos
     @Override
     public void actualizar(Pokemon pokemon) {
         if (pokemon == null) {
@@ -156,7 +154,6 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
     }
 
-    // Elimina un Pokémon por su id de base de datos
     @Override
     public void eliminar(int id) {
         String sql = "DELETE FROM pokemon WHERE id_pokemon = ?";
@@ -170,7 +167,18 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
     }
 
-    // Escribe el subtipo y deja en NULL las columnas del subtipo contrario
+    private int resolverIdEntrenador(Pokemon pokemon) throws SQLException {
+        String sql = "SELECT id_entrenador FROM entrenador ORDER BY id_entrenador ASC LIMIT 1";
+        try (PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt("id_entrenador");
+            }
+        }
+        throw new PersistenciaException(
+                "No existe ningún entrenador en la base de datos para asignar al Pokémon.");
+    }
+
     private void asignarParametrosSubtipo(PreparedStatement ps, Pokemon pokemon, int indiceInicio)
             throws SQLException {
         if (pokemon instanceof PokemonEstandar estandar) {
@@ -190,7 +198,6 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
     }
 
-    // Mapea la fila con PokemonMapper y restaura el estado guardado en orden
     private Pokemon mapearFila(ResultSet rs) throws SQLException {
         try {
             Pokemon pokemon = mapper.mapear(rs);
@@ -215,7 +222,6 @@ public class PokemonDaoJdbc implements PokemonDao {
         throw new PersistenciaException("Estado de Pokémon no válido en BD: " + textoEstado);
     }
 
-    // Avanza paso a paso hasta el estado guardado en la base de datos
     private void restaurarEstado(Pokemon pokemon, EstadoPokemon estadoDestino) {
         if (estadoDestino == null) {
             return;

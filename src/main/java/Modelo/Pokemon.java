@@ -39,6 +39,16 @@ public abstract class Pokemon implements AnalizablePokedex {
         validarCoherenciaNumeroGeneracion(this.numeroPokedex, this.generacion);
         this.estado = EstadoPokemon.AVISTADO;
     }
+
+    private Entrenador entrenador;
+
+    public Entrenador getEntrenador() {
+        return entrenador;
+    }
+
+    public void setEntrenador(Entrenador entrenador) {
+        this.entrenador = entrenador;
+    }
     //estos metodos están sin uso solo porque todavía no los llamé en ninguna otra parte del código
 
     //calcularIIP lo voy a usar cuando calcule o muestre el puntaje en el resto del programa

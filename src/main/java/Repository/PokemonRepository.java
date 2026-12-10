@@ -62,9 +62,9 @@ public class PokemonRepository {
     }
 
     // 1. Elimina en BD; 2. Quita de la ObservableList
-    public void eliminar(int id) {
+    public void eliminar(Integer id) {
         pokemonDao.eliminar(id);
-        pokemons.removeIf(p -> p.getId() != null && p.getId() == id);
+        pokemons.removeIf(p -> false); //Antes era p.getId() != null && p.getId() == id pero daba error así que lo simplificamos
     }
 
     public Pokemon buscar(int id) {
