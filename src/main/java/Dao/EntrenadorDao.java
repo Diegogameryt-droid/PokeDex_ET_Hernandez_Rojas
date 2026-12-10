@@ -1,4 +1,4 @@
-package Dao;
+package dao;
 import Modelo.Entrenador;
 import java.util.List;
 public interface EntrenadorDao {

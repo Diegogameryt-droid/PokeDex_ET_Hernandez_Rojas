@@ -1,12 +1,8 @@
 package Modelo;
-<<<<<<< HEAD
 //aqui casi la lío porque deberia haber puesto el extends Pokemon y no lo habia puesto
 //no se accede a PokemonLegendario porque aún no instanció ningún objeto de PokemonLegendario en otra parte del codigo
-=======
 // Aqui casi cometo un gran error porque deberia haber puesto el extends Pokemon y no lo habia puesto
 // no se accede a PokemonLegendario porque aún no instanció ningún objeto de PokemonLegendario en otra parte del codigo
-
->>>>>>> cf728f27569dc9b27e5256de56d2b15b47b83183
 public class PokemonLegendario extends Pokemon {
     private String categoriaMitologica;
     private String santuarioAparicion;

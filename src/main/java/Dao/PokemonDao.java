@@ -1,4 +1,4 @@
-package Dao;
+package dao;
 import Modelo.Pokemon;
 import java.util.List;
 
