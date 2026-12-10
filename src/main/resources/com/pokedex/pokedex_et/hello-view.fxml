@@ -13,7 +13,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.pokedex.pokedex_et.HelloController"
-            prefWidth="900.0" prefHeight="520.0">
+            prefWidth="920.0" prefHeight="560.0">
 
     <padding>
         <Insets top="15" right="15" bottom="15" left="15"/>
@@ -28,6 +28,7 @@
                 <Button text="Nuevo Pokémon" onAction="#onNuevoPokemon"/>
                 <Button text="Editar" onAction="#onEditarPokemon"/>
                 <Button text="Eliminar" onAction="#onEliminarPokemon"/>
+                <Button text="Avanzar estado" onAction="#onAvanzarEstado"/>
                 <Button text="Refrescar BD" onAction="#onRefrescar"/>
             </HBox>
         </VBox>
@@ -49,5 +50,15 @@
             </BorderPane.margin>
         </TableView>
     </center>
+
+    <bottom>
+        <HBox spacing="24" alignment="CENTER_LEFT" styleClass="barra-indicadores">
+            <BorderPane.margin>
+                <Insets top="12"/>
+            </BorderPane.margin>
+            <Label fx:id="lblTotalRegistrados" text="Total registrados: 0" styleClass="label-indicador"/>
+            <Label fx:id="lblSumaIip" text="IIP total: 0.00" styleClass="label-indicador"/>
+        </HBox>
+    </bottom>
 
 </BorderPane>

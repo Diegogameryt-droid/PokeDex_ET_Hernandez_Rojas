@@ -9,6 +9,7 @@ import Modelo.PokemonEstandar;
 import Modelo.PokemonLegendario;
 import Repository.EntrenadorRepository;
 import Repository.PokemonRepository;
+import com.pokedex.pokedex_et.excepciones.LimiteEquipoEntrenadorException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -121,6 +122,16 @@ public class PokemonFormController {
         txtPeso.setText(String.valueOf(pokemon.getPeso()));
         cmbEstado.setValue(pokemon.getEstado());
 
+        if (pokemon.getEntrenador() != null && cmbEntrenador.getItems() != null) {
+            for (Entrenador e : cmbEntrenador.getItems()) {
+                if (e.getCodigoLicencia() != null
+                        && e.getCodigoLicencia().equals(pokemon.getEntrenador().getCodigoLicencia())) {
+                    cmbEntrenador.setValue(e);
+                    break;
+                }
+            }
+        }
+
         if (pokemon instanceof PokemonLegendario legendario) {
             cmbSubtipo.setValue("LEGENDARIO");
             cambiarVisibilidadSubtipo("LEGENDARIO");
@@ -193,7 +204,7 @@ public class PokemonFormController {
                 }
             }
 
-            entrenador.agregarPokemon(nuevoPokemon);
+            nuevoPokemon.setEntrenador(entrenador);
 
             if (pokemonEnEdicion != null) {
                 nuevoPokemon.setId(pokemonEnEdicion.getId());
@@ -205,6 +216,8 @@ public class PokemonFormController {
             if (stage != null) {
                 stage.close();
             }
+        } catch (LimiteEquipoEntrenadorException e) {
+            mostrarAlertaError(e.getMessage());
         } catch (NumberFormatException e) {
             mostrarAlertaError("Número, altura o peso inválidos. Revise los valores numéricos.");
         } catch (RuntimeException e) {

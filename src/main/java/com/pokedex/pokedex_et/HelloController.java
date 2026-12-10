@@ -1,10 +1,12 @@
 package com.pokedex.pokedex_et;
 
 import Modelo.Entrenador;
+import Modelo.EstadoPokemon;
 import Modelo.Pokemon;
 import Repository.EntrenadorRepository;
 import Repository.PokemonRepository;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.ListChangeListener;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,6 +14,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -32,6 +35,8 @@ public class HelloController {
     @FXML private TableColumn<Pokemon, String> colEstado;
     @FXML private TableColumn<Pokemon, String> colIip;
     @FXML private TableColumn<Pokemon, String> colEntrenador;
+    @FXML private Label lblTotalRegistrados;
+    @FXML private Label lblSumaIip;
 
     private PokemonRepository pokemonRepository;
     private EntrenadorRepository entrenadorRepository;
@@ -47,7 +52,9 @@ public class HelloController {
 
         colTipo.setCellValueFactory(cell -> {
             Pokemon p = cell.getValue();
-            String tipo = "Ninguno".equalsIgnoreCase(p.getTipoSecundario())
+            String tipo = (p.getTipoSecundario() == null
+                    || p.getTipoSecundario().isBlank()
+                    || "Ninguno".equalsIgnoreCase(p.getTipoSecundario()))
                     ? p.getTipoPrimario()
                     : p.getTipoPrimario() + " / " + p.getTipoSecundario();
             return new SimpleStringProperty(tipo);
@@ -57,7 +64,9 @@ public class HelloController {
                 new SimpleStringProperty(cell.getValue().getGeneracion()));
 
         colEstado.setCellValueFactory(cell ->
-                new SimpleStringProperty(cell.getValue().getEstado().toString()));
+                new SimpleStringProperty(cell.getValue().getEstado() != null
+                        ? cell.getValue().getEstado().toString()
+                        : ""));
 
         colIip.setCellValueFactory(cell ->
                 new SimpleStringProperty(String.format("%.2f", cell.getValue().calcularIIP())));
@@ -77,7 +86,10 @@ public class HelloController {
         if (pokemonRepository != null) {
             this.listaFiltrada = new FilteredList<>(pokemonRepository.getPokemons(), p -> true);
             tablaPokemon.setItems(this.listaFiltrada);
+            pokemonRepository.getPokemons().addListener(
+                    (ListChangeListener<Pokemon>) cambio -> actualizarIndicadores());
             aplicarFiltro(txtBuscar != null ? txtBuscar.getText() : "");
+            actualizarIndicadores();
         }
     }
 
@@ -107,21 +119,39 @@ public class HelloController {
     }
 
     private String obtenerNombreEntrenador(Pokemon pokemon) {
-        if (entrenadorRepository == null || pokemon == null) {
+        if (pokemon == null) {
             return "Sin asignar";
         }
-        for (Entrenador e : entrenadorRepository.getEntrenadores()) {
-            if (e.getPokemonAsociados().contains(pokemon)) {
-                return e.toString();
+        if (pokemon.getEntrenador() != null) {
+            return pokemon.getEntrenador().toString();
+        }
+        if (entrenadorRepository != null) {
+            for (Entrenador e : entrenadorRepository.getEntrenadores()) {
+                if (e.getPokemonAsociados().contains(pokemon)) {
+                    return e.toString();
+                }
             }
         }
         return "Asignado en BD";
+    }
+
+    private void actualizarIndicadores() {
+        if (pokemonRepository == null) {
+            return;
+        }
+        if (lblTotalRegistrados != null) {
+            lblTotalRegistrados.setText("Total registrados: " + pokemonRepository.obtenerCantidadTotal());
+        }
+        if (lblSumaIip != null) {
+            lblSumaIip.setText(String.format("IIP total: %.2f", pokemonRepository.calcularSumaTotalIIP()));
+        }
     }
 
     @FXML
     protected void onRefrescar() {
         if (pokemonRepository != null) {
             pokemonRepository.cargarDesdeBD();
+            actualizarIndicadores();
         }
     }
 
@@ -148,6 +178,7 @@ public class HelloController {
 
             modalStage.showAndWait();
             tablaPokemon.refresh();
+            actualizarIndicadores();
         } catch (IOException e) {
             mostrarAlertaError("No se pudo abrir la ventana del formulario: " + e.getMessage());
         }
@@ -181,6 +212,7 @@ public class HelloController {
 
             modalStage.showAndWait();
             tablaPokemon.refresh();
+            actualizarIndicadores();
         } catch (IOException e) {
             mostrarAlertaError("No se pudo abrir la ventana de edición: " + e.getMessage());
         }
@@ -208,10 +240,32 @@ public class HelloController {
                 if (seleccionado.getId() != null) {
                     pokemonRepository.eliminar(seleccionado.getId());
                 }
-                pokemonRepository.getPokemons().remove(seleccionado);
+                actualizarIndicadores();
             } catch (RuntimeException e) {
                 mostrarAlertaError(e.getMessage());
             }
+        }
+    }
+
+    @FXML
+    protected void onAvanzarEstado() {
+        Pokemon seleccionado = tablaPokemon.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlertaAviso("Seleccione un Pokémon de la tabla para avanzar su estado.");
+            return;
+        }
+        if (pokemonRepository == null) {
+            return;
+        }
+
+        try {
+            EstadoPokemon siguiente = seleccionado.getEstado().siguienteEstado();
+            seleccionado.avanzarEstado(siguiente);
+            pokemonRepository.actualizar(seleccionado);
+            tablaPokemon.refresh();
+            actualizarIndicadores();
+        } catch (RuntimeException e) {
+            mostrarAlertaError(e.getMessage());
         }
     }
 

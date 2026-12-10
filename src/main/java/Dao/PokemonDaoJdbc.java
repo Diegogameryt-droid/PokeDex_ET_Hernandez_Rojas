@@ -129,8 +129,8 @@ public class PokemonDaoJdbc implements PokemonDao {
 
         String sql = "UPDATE pokemon SET id_pokedex = ?, numero_pokedex = ?, nombre = ?, " +
                 "tipo_primario = ?, tipo_secundario = ?, generacion = ?, altura = ?, " +
-                "peso = ?, estado = ?, tipo = ?, etapa_evolutiva = ?, metodo_evolucion = ?, " +
-                "categoria_mitologica = ?, santuario_aparicion = ? " +
+                "peso = ?, estado = ?, id_entrenador = ?, tipo = ?, etapa_evolutiva = ?, " +
+                "metodo_evolucion = ?, categoria_mitologica = ?, santuario_aparicion = ? " +
                 "WHERE id_pokemon = ?";
 
         try (PreparedStatement ps = conexion.prepareStatement(sql)) {
@@ -143,9 +143,10 @@ public class PokemonDaoJdbc implements PokemonDao {
             ps.setDouble(7, pokemon.getAltura());
             ps.setDouble(8, pokemon.getPeso());
             ps.setString(9, pokemon.getEstado().toString());
+            ps.setInt(10, resolverIdEntrenador(pokemon));
 
-            asignarParametrosSubtipo(ps, pokemon, 10);
-            ps.setInt(15, pokemon.getId());
+            asignarParametrosSubtipo(ps, pokemon, 11);
+            ps.setInt(16, pokemon.getId());
             ps.executeUpdate();
 
         } catch (SQLException e) {
@@ -167,7 +168,57 @@ public class PokemonDaoJdbc implements PokemonDao {
         }
     }
 
+    @Override
+    public int contarPorEntrenador(int idEntrenador) {
+        String sql = "SELECT COUNT(*) FROM pokemon WHERE id_entrenador = ?";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setInt(1, idEntrenador);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+                return 0;
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException(
+                    "Error al contar los Pokémon del entrenador con id " + idEntrenador + ".", e);
+        }
+    }
+
+    @Override
+    public Integer obtenerIdEntrenadorPorLicencia(String codigoLicencia) {
+        if (codigoLicencia == null || codigoLicencia.isBlank()) {
+            return null;
+        }
+        String sql = "SELECT id_entrenador FROM entrenador WHERE codigo_licencia = ?";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, codigoLicencia.trim());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id_entrenador");
+                }
+                return null;
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException(
+                    "Error al buscar el id del entrenador con licencia " + codigoLicencia + ".", e);
+        }
+    }
+
     private int resolverIdEntrenador(Pokemon pokemon) throws SQLException {
+        if (pokemon.getEntrenador() != null) {
+            Integer idPorLicencia = obtenerIdEntrenadorPorLicencia(pokemon.getEntrenador().getCodigoLicencia());
+            if (idPorLicencia != null) {
+                return idPorLicencia;
+            }
+        }
+
         String sql = "SELECT id_entrenador FROM entrenador ORDER BY id_entrenador ASC LIMIT 1";
         try (PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
