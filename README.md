@@ -80,7 +80,7 @@ Java 21 · JavaFX · Maven · MySQL (JDBC)
 - [x] pom.xml con el driver de MySQL
 - [x] module-info con JDBC
 - [x] .gitignore
-- [ ] Script SQL y MER
-- [ ] Modelo
-- [ ] Base de datos (DAO / Repository)
-- [ ] Vistas
+- [x] Script SQL y MER
+- [x] Modelo
+- [x] Base de datos (DAO / Repository)
+- [x] Vistas
