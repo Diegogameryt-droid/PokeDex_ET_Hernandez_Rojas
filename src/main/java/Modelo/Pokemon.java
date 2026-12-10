@@ -182,18 +182,16 @@ public abstract class Pokemon implements AnalizablePokedex {
         return estado;
     }
 //lo usaré después cuando haga pasar un Pokémon al siguiente estado
-    public void avanzarEstado(EstadoPokemon nuevoEstado) {
-        if (nuevoEstado == null) {
-            throw new IllegalArgumentException("El nuevo estado no puede ser nulo.");
-        }
-        if (!this.estado.puedeTransicionarA(nuevoEstado)) {
-            throw new IllegalStateException(
-                    "Transición de estado no permitida: de " + this.estado + " a " + nuevoEstado
-            );
-        }
-        this.estado = nuevoEstado;
+public void avanzarEstado(EstadoPokemon nuevoEstado) {
+    if (nuevoEstado == null) {
+        throw new IllegalArgumentException("El nuevo estado no puede ser nulo.");
     }
-
+    if (!this.estado.puedeTransicionarA(nuevoEstado)) {
+        throw new IllegalStateException(
+                "Transición de estado no permitida: de " + this.estado + " a " + nuevoEstado);
+    }
+    this.estado = nuevoEstado;
+}
     private void validarCoherenciaNumeroGeneracion(int numero, String gen) {
         String esperada;
         if (numero <= 151) {

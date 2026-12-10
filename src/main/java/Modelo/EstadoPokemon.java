@@ -45,6 +45,6 @@ public enum EstadoPokemon {
     }
 
     public boolean puedeTransicionarA(EstadoPokemon nuevoEstado) {
-        return false;
+        return puedeAvanzarA(nuevoEstado);
     }
 }
