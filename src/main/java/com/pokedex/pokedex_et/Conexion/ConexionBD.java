@@ -12,7 +12,6 @@ public class ConexionBD {
     private ConexionBD(){
 
     }
-    // ⬇️ AQUÍ, después del constructor
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }

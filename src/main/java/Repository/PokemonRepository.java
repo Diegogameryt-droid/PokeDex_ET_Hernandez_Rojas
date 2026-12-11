@@ -11,7 +11,6 @@ import javafx.collections.ObservableList;
 import java.util.List;
 import java.util.Objects;
 
-// Repositorio de Pokémon: primero persiste en BD vía DAO y luego actualiza la ObservableList de JavaFX
 public class PokemonRepository {
 
     public static final int MAX_POKEMON_POR_ENTRENADOR = 6;
@@ -29,18 +28,15 @@ public class PokemonRepository {
         this.pokemonsSoloLectura = FXCollections.unmodifiableObservableList(this.pokemons);
     }
 
-    // Lista observable para enlazar a controles JavaFX (TableView, ListView, etc.)
     public ObservableList<Pokemon> getPokemons() {
         return pokemonsSoloLectura;
     }
 
-    // Carga o refresca la ObservableList leyendo primero desde la base de datos
     public void cargarDesdeBD() {
         List<Pokemon> desdeBd = pokemonDao.listar();
         pokemons.setAll(desdeBd);
     }
 
-    // 1. Valida R2 y guarda en BD; 2. Actualiza la ObservableList
     public void guardar(Pokemon pokemon) {
         if (pokemon == null) {
             throw new PersistenciaException("No se puede guardar un Pokémon nulo.");
@@ -52,7 +48,6 @@ public class PokemonRepository {
         }
     }
 
-    // 1. Valida R2 y actualiza en BD; 2. Refleja el cambio en la ObservableList
     public void actualizar(Pokemon pokemon) {
         if (pokemon == null) {
             throw new PersistenciaException("No se puede actualizar un Pokémon nulo.");
@@ -67,7 +62,6 @@ public class PokemonRepository {
         }
     }
 
-    // 1. Elimina en BD; 2. Quita de la ObservableList
     public void eliminar(Integer id) {
         if (id == null) {
             return;
@@ -80,12 +74,10 @@ public class PokemonRepository {
         return pokemonDao.buscar(id);
     }
 
-    // Indicador I4: cantidad total de Pokémon registrados
     public int obtenerCantidadTotal() {
         return pokemons.size();
     }
 
-    // Indicador I4: suma total del IIP de todos los Pokémon registrados
     public double calcularSumaTotalIIP() {
         double suma = 0.0;
         for (Pokemon pokemon : pokemons) {

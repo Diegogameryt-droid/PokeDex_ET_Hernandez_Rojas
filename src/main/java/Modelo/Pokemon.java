@@ -2,7 +2,6 @@ package Modelo;
 import java.util.List;
 import java.util.Objects;
 
-//actualizacion 17:38 08/12/26 // esto seguira rojito pq aun no creamos la interfaz AnalizablePokedex
 public abstract class Pokemon implements AnalizablePokedex {
     private static final String  REGEX_CODIGO_PKX = "^PKX-(00[1-9]|0[1-9][0-9]|[12][0-9]{2}|3[0-7][0-9]|38[0-6])$";
     private static final List<String> TIPOS_VALIDOS = List.of(
@@ -13,7 +12,6 @@ public abstract class Pokemon implements AnalizablePokedex {
     private static final List<String> GENERACIONES_VALIDAS = List.of(
             "Kanto", "Johto", "Hoenn"
     );
-    //se agregan la información especial para pokemon
     private Integer id;
     private int numeroPokedex;
     private String codigoPokedex;
@@ -49,11 +47,9 @@ public abstract class Pokemon implements AnalizablePokedex {
     public void setEntrenador(Entrenador entrenador) {
         this.entrenador = entrenador;
     }
-    //estos metodos están sin uso solo porque todavía no los llamé en ninguna otra parte del código
 
-    //calcularIIP lo voy a usar cuando calcule o muestre el puntaje en el resto del programa
     public abstract double calcularIIP();
-    //getId lo voy a usar después con la base de datos
+
     public Integer getId() {
         return id;
     }
@@ -63,7 +59,7 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.id = id;
     }
-    //getNumeroPokedex lo voy a usar después cuando muestre el número de Pokédex en la ficha, en la interfaz o al consultar los datos
+
     public int getNumeroPokedex() {
         return numeroPokedex;
     }
@@ -83,11 +79,11 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.codigoPokedex = codigoFormateado;
     }
-//lo usaré después para mostrar o validar el código PKX-NNN.
+
     public String getCodigoPokedex() {
         return codigoPokedex;
     }
-//lo usaré después para mostrar o leer el nombre del Pokémon
+
     public String getNombre() {
         return nombre;
     }
@@ -104,7 +100,7 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.nombre = limpio;
     }
-//lo usaré después para mostrar o filtrar por tipo principal
+
     public String getTipoPrimario() {
         return tipoPrimario;
     }
@@ -117,7 +113,7 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.tipoPrimario = tipoPrimario;
     }
-//lo usaré después para mostrar o validar el tipo secundario
+
     public String getTipoSecundario() {
         return tipoSecundario;
     }
@@ -138,7 +134,7 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.tipoSecundario = tipoSecundario;
     }
-//lo usaré después para mostrar o validar la generación
+
     public String getGeneracion() {
         return generacion;
     }
@@ -151,7 +147,7 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.generacion = generacion;
     }
-//lo usaré después para mostrar o calcular datos con la altura
+
     public double getAltura() {
         return altura;
     }
@@ -164,7 +160,7 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.altura = altura;
     }
-//lo usaré después para mostrar o calcular datos con el peso
+
     public double getPeso() {
         return peso;
     }
@@ -177,11 +173,10 @@ public abstract class Pokemon implements AnalizablePokedex {
         }
         this.peso = peso;
     }
-//lo usaré después para consultar o mostrar el estado actual
+
     public EstadoPokemon getEstado() {
         return estado;
     }
-//lo usaré después cuando haga pasar un Pokémon al siguiente estado
 public void avanzarEstado(EstadoPokemon nuevoEstado) {
     if (nuevoEstado == null) {
         throw new IllegalArgumentException("El nuevo estado no puede ser nulo.");
@@ -220,4 +215,3 @@ public void avanzarEstado(EstadoPokemon nuevoEstado) {
         return Objects.hash(numeroPokedex, codigoPokedex);
     }
 }
-//aqui habia un error, hice un } demás jejeje pero ahora lo corregí

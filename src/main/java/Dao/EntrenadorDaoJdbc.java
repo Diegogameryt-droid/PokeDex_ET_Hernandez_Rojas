@@ -11,7 +11,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// Implementación JDBC de EntrenadorDao para la tabla entrenador
+
 public class EntrenadorDaoJdbc implements EntrenadorDao {
 
     private final Connection conexion;
@@ -23,7 +23,6 @@ public class EntrenadorDaoJdbc implements EntrenadorDao {
         this.conexion = conexion;
     }
 
-    // Lista todos los entrenadores registrados en la base de datos
     @Override
     public List<Entrenador> listar() {
         String sql = "SELECT codigo_licencia, nombre_completo, region_origen, telefono_contacto " +
@@ -44,7 +43,6 @@ public class EntrenadorDaoJdbc implements EntrenadorDao {
         }
     }
 
-    // Busca un entrenador por su id_entrenador en la tabla; retorna null si no existe
     @Override
     public Entrenador buscar(int id) {
         String sql = "SELECT codigo_licencia, nombre_completo, region_origen, telefono_contacto " +
@@ -65,7 +63,6 @@ public class EntrenadorDaoJdbc implements EntrenadorDao {
         }
     }
 
-    // Guarda un nuevo entrenador usando ? en todos los campos
     @Override
     public void guardar(Entrenador entrenador) {
         if (entrenador == null) {
@@ -89,7 +86,6 @@ public class EntrenadorDaoJdbc implements EntrenadorDao {
         }
     }
 
-    // Actualiza los datos de un entrenador existente usando su codigo_licencia único
     @Override
     public void actualizar(Entrenador entrenador) {
         if (entrenador == null) {
@@ -113,7 +109,6 @@ public class EntrenadorDaoJdbc implements EntrenadorDao {
         }
     }
 
-    // Elimina un entrenador por su id_entrenador en la tabla
     @Override
     public void eliminar(int id) {
         String sql = "DELETE FROM entrenador WHERE id_entrenador = ?";
@@ -127,7 +122,6 @@ public class EntrenadorDaoJdbc implements EntrenadorDao {
         }
     }
 
-    // Reconstruye un objeto Entrenador desde una fila del ResultSet
     private Entrenador mapearEntrenador(ResultSet rs) throws SQLException {
         String codigoLicencia = rs.getString("codigo_licencia");
         String nombreCompleto = rs.getString("nombre_completo");

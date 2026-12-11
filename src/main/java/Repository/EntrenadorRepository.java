@@ -9,7 +9,6 @@ import javafx.collections.ObservableList;
 import java.util.List;
 import java.util.Objects;
 
-// Repositorio de Entrenador: primero persiste en BD vía DAO y luego actualiza la ObservableList
 public class EntrenadorRepository {
 
     private final EntrenadorDao entrenadorDao;
@@ -29,13 +28,11 @@ public class EntrenadorRepository {
         return entrenadoresSoloLectura;
     }
 
-    // 1. Lee desde BD; 2. Carga la ObservableList
     public void cargarDesdeBD() {
         List<Entrenador> desdeBd = entrenadorDao.listar();
         entrenadores.setAll(desdeBd);
     }
 
-    // 1. Guarda en BD; 2. Agrega a la ObservableList
     public void guardar(Entrenador entrenador) {
         if (entrenador == null) {
             throw new PersistenciaException("No se puede guardar un entrenador nulo.");
@@ -46,7 +43,6 @@ public class EntrenadorRepository {
         }
     }
 
-    // 1. Actualiza en BD; 2. Actualiza en la ObservableList
     public void actualizar(Entrenador entrenador) {
         if (entrenador == null) {
             throw new PersistenciaException("No se puede actualizar un entrenador nulo.");
@@ -60,7 +56,6 @@ public class EntrenadorRepository {
         }
     }
 
-    // 1. Elimina en BD; 2. Remueve de la ObservableList
     public void eliminar(int id) {
         Entrenador previo = entrenadorDao.buscar(id);
         entrenadorDao.eliminar(id);

@@ -8,5 +8,3 @@ public interface EntrenadorDao {
     Entrenador buscar(int id);
     List<Entrenador> listar();
 }
-//hola papu aqui aplica lo mismo de PokemonDao para EntrenadorDao
-//y bueno me costo entender que era lo mismo de PokemonDao para EntrenadorDao

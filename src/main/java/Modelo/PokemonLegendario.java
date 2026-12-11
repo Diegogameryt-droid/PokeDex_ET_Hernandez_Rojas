@@ -1,8 +1,5 @@
 package Modelo;
-//aqui casi la lío porque deberia haber puesto el extends Pokemon y no lo habia puesto
-//no se accede a PokemonLegendario porque aún no instanció ningún objeto de PokemonLegendario en otra parte del codigo
-// Aqui casi cometo un gran error porque deberia haber puesto el extends Pokemon y no lo habia puesto
-// no se accede a PokemonLegendario porque aún no instanció ningún objeto de PokemonLegendario en otra parte del codigo
+
 public class PokemonLegendario extends Pokemon {
     private String categoriaMitologica;
     private String santuarioAparicion;
@@ -14,7 +11,6 @@ public class PokemonLegendario extends Pokemon {
         setCategoriaMitologica(categoriaMitologica);
         setSantuarioAparicion(santuarioAparicion);
     }
-    //lo usaré después para leer o mostrar la categoría mitológica del legendario
     public String getCategoriaMitologica() {
         return categoriaMitologica;
     }
@@ -28,7 +24,6 @@ public class PokemonLegendario extends Pokemon {
         this.categoriaMitologica = categoriaMitologica.trim();
     }
 
-    //lo usaré después para leer o mostrar el santuario donde aparece
     public String getSantuarioAparicion() {
         return santuarioAparicion;
     }
@@ -53,7 +48,6 @@ public class PokemonLegendario extends Pokemon {
         return 500.0 + (getPeso() * 2.0) + (getAltura() * 40.0) + bonoGeneracion;
     }
 
-    //lo usaré después para obtener y mostrar la ficha técnica formateada del legendario
     @Override
     public String generarFichaTecnica() {
         String tipos = "Ninguno".equals(getTipoSecundario())
@@ -72,7 +66,6 @@ public class PokemonLegendario extends Pokemon {
         );
     }
 
-    //lo usaré después para obtener el nivel de contención según el IIP y su condición legendaria
     @Override
     public String evaluarNivelContencion() {
         double iip = calcularIIP();

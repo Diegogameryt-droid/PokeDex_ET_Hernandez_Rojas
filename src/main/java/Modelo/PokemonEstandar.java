@@ -1,6 +1,5 @@
 package Modelo;
 
-// Subclase de Pokemon para ejemplares estándar
 public class PokemonEstandar extends Pokemon {
     private static final double BASE_IIP = 100.0;
     private static final double FACTOR_PESO = 1.5;
@@ -8,7 +7,6 @@ public class PokemonEstandar extends Pokemon {
     private EtapaEvolutiva etapaEvolutiva;
     private MetodoEvolucion metodoEvolucion;
 
-    // Calza con los 8 parámetros del constructor de Pokemon
     public PokemonEstandar(Integer id, int numeroPokedex, String nombre,
                            String tipoPrimario, String tipoSecundario,
                            String generacion, double altura, double peso,
@@ -20,7 +18,7 @@ public class PokemonEstandar extends Pokemon {
 
     @Override
     public double calcularIIP() {
-        return BASE_IIP + (getPeso() * FACTOR_PESO) + etapaEvolutiva.getBonoIip(); // 100 + (peso * 1.5) + bono
+        return BASE_IIP + (getPeso() * FACTOR_PESO) + etapaEvolutiva.getBonoIip();
     }
 
     @Override
@@ -35,7 +33,7 @@ public class PokemonEstandar extends Pokemon {
     public String generarFichaTecnica() {
         String tipos = "Ninguno".equals(getTipoSecundario())
                 ? getTipoPrimario()
-                : getTipoPrimario() + " / " + getTipoSecundario(); // Evita mostrar "/ Ninguno"
+                : getTipoPrimario() + " / " + getTipoSecundario();
 
         return String.format(
                 "[%s] %s | Estándar | Gen: %s | Tipos: %s | %.2f m, %.2f kg | %s (%s) | IIP: %.2f | %s | %s",
