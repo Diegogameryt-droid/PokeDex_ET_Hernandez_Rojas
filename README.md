@@ -84,3 +84,12 @@ Java 21 · JavaFX · Maven · MySQL (JDBC)
 - [x] Modelo
 - [x] Base de datos (DAO / Repository)
 - [x] Vistas
+## Variantes asignadas
+- *R2 · Límite por entidad relacionada:* Esta regla crea un limite en la cantidad de Pokémon que puede tener un entrenador (Límite 6), cualquier cantidad que supere este número será arrojado un mensaje de error y no será permitido sobre pasar ese límite.
+- *I4 · Indicadores permanentes:* En este requisito de interfaz hace que los datos mostrados en pantalla no se borren una vez cerrada la tabla, y se actualiza una vez ingresado un Pokémon nuevo.
+
+## Cómo ejecutarlo
+1. Requisitos: Java Versión 21 y MySQL Workbench
+2. Base de datos: Se ejecuta MySQL, se encuentra en ConexionBD
+3. Configuración: El usuario y clave se cambia en el mismo ConexionBD
+4. Ejecutar: Se ejecuta en HelloApplication
